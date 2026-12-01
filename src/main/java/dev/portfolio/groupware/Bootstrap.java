@@ -5,7 +5,7 @@ final class Bootstrap{
  static void run()throws Exception{
  String url=Guard.env("GROUPWARE_DB_URL"),password=Guard.env("GROUPWARE_DB_PASSWORD"),rootPassword=Guard.env("GROUPWARE_ROOT_PASSWORD");Path descriptor=Path.of(Guard.env("GROUPWARE_DESCRIPTOR"));if(Files.exists(descriptor)||!password.matches("[A-Za-z0-9_-]{43}")||!rootPassword.matches("[A-Za-z0-9_-]{43}"))throw new IllegalStateException("fresh_fixture_required");
  try(Connection c=DriverManager.getConnection(url.replace("/groupware_sandbox?","/?"),"root","");Statement st=c.createStatement()){try(ResultSet r=st.executeQuery("SELECT COUNT(*) FROM information_schema.schemata WHERE schema_name='groupware_sandbox'")){r.next();if(r.getInt(1)!=0)throw new IllegalStateException("existing_schema_rejected");}st.execute("CREATE DATABASE groupware_sandbox CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs");}
- Flyway.configure().dataSource(url,"root","").locations("classpath:db/migration").load().migrate();
+ Flyway.configure().dataSource(url,"root","").locations("classpath:db/migration").target("003").load().migrate();
  String orgA=UUID.randomUUID().toString(),orgB=UUID.randomUUID().toString();Map<String,String> users=new LinkedHashMap<>(),sessions=new LinkedHashMap<>();
  try(Connection c=DriverManager.getConnection(url,"root","");Statement st=c.createStatement()){
  try(PreparedStatement p=c.prepareStatement("INSERT INTO organization VALUES(?,?),(?,?)")){p.setString(1,orgA);p.setString(2,"한빛 디자인");p.setString(3,orgB);p.setString(4,"서해 기획");p.executeUpdate();}
