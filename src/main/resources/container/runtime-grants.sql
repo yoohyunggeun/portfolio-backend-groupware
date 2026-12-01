@@ -47,3 +47,5 @@ GRANT UPDATE(role) ON groupware_sandbox.membership TO 'groupware_runtime'@'%';
 GRANT UPDATE(status,closed_at) ON groupware_sandbox.submission TO 'groupware_runtime'@'%';
 GRANT UPDATE(status,comment,decided_at) ON groupware_sandbox.approval_step TO 'groupware_runtime'@'%';
 GRANT UPDATE(token_hash) ON groupware_sandbox.app_session TO 'groupware_runtime'@'%';
+
+GRANT SELECT,INSERT,UPDATE ON groupware_sandbox.demo_bootstrap TO 'groupware_demo'@'%';
